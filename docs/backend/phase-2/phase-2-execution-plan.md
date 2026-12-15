@@ -1,0 +1,19 @@
+# Proposed execution sequence
+
+No step below is authorized by this planning brief. File paths marked new are proposals. Current surfaces are app/admin/[[...sections]]/page.tsx, components/admin.tsx, components/admin-management.tsx, app/layout.tsx and server/db. Keep Phase 1 schema/scripts intact.
+
+| Step and responsible specialist | Likely files and dependency | Risk, rollback and completion evidence |
+|---|---|---|
+| 1. Architect + reviewer confirm environment and SDK contract | Proposed server/auth/config.ts/provider.ts, package and placeholder env only after approval. Test SDK/Auth in dedicated approved synthetic project. | Fail closed if issuer/mode/docs conflict. Remove unmerged adapter configuration if validation fails. Record pinned version, hosted cookie/revocation feasibility. |
+| 2. Implementer establishes identity/vault/audit contracts | Proposed server/auth/owner.ts, sessions.ts, audit.ts and separately approved private migrations/grants. Local fake provider, real DB constraints. | Wrong subject, vault/key handling and grants critical. Disable access on failure. Forward-safe migration, preserve encrypted audit. Prove singleton, grants, key/revocation tests. |
+| 3. Designer + implementer owner login, logout and MFA | Proposed app/admin/(auth)/login, mfa, recovery and actions, optional tightly scoped callback route. Depends on adapter and purpose contexts. | Never bypass MFA when provider fails. Disable endpoint/revoke epochs to roll back. Hosted challenge and keyboard/a11y evidence. |
+| 4. Architect + implementer gate routes and actions | Current catch-all moves into proposed protected route group. Proposed server/auth/require-owner.ts with shared service guard, optional Next Proxy only navigation. Split admin shell/demo and validate each action separately. | RSC leak or future endpoint bypass. Disable secure/admin if needed; no fallback. QA matrix with private payload assertions. Business CRUD remains later. |
+| 5. Implementer + reviewer lifecycle and recovery | Proposed session lease/epoch + security audit, tested reset and break-glass docs. Needs approved synthetic provider/SMTP and key custodian. | Stale JWT, refresh race, recovery abuse. Suspend mapping/revoke tokens; prove independent lost-factor procedure and account replacement. |
+| 6. QA + designer test regression, reviewer release evidence | Proposed tests/auth.* and browser scenarios. Current prototype untouched except explicitly approved demo split. | Fail gate for unexpected leakage/overflows/race. Verify seven widths, direct bypass, private caching, role ACL and no prod demo. |
+| 7. Team Lead handover | Future phase-2 evidence and approved status tracker. | Record rollback/recovery operator instructions, exact test outcomes and separately approve later phases. |
+
+Local first: contracts, synthetic session store and test harness. Hosted separate approval: resources, account creation, Auth settings, MFA, SMTP/recovery, live-session API and key custody. No hosted launch with unresolved release blockers.
+
+## Revision to order of work
+
+Before admitting any authenticated admin shell, run the separately approved hosted contract spike with pinned SDK and synthetic accounts only. Architect and reviewer sign off on getUser + liveness + exact factor proof, old-token tests and narrow grant feasibility. If proof fails, stop and return to owner. Implementer then wires the proposed private session/audit boundary, guard and auth actions, designer reviews logout-vs-remote-confirmation and custody UX, QA runs full acceptance. Configure local/global logout explicitly and keep remote confirmation separate. Recovery suspend and epoch change precede remote privileged changes. Rollback disables secure admin and revokes sessions, with no demo fallback. Proposed auth files, package versions, schema and hosted settings remain unmodified.
