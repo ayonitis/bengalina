@@ -1,0 +1,8 @@
+# Owner decisions and exact next step
+
+1. Confirm the exact isolated Supabase organization name/identifier, that it is on permanent Free with a spare slot, and Singapore ap-southeast-1. First inspect the authenticated setup and billing UI read-only. Require visible $0, no card/trial/add-on/overage or paid path. Report exact region/org, irreversible region choice and billing evidence before asking for project creation confirmation. Stop if any condition fails.
+2. Approve the test-only recipient path. Use a qualifying already-authorized synthetic inbox without modifying provider-team roles, or a separately vetted hard-$0 sandbox SMTP with approved custody. No real owner address. If neither is available, hosted case 10 stays blocked. Local Mailpit evidence stays local-only.
+3. Name independent primary and alternate recovery custodians and authorize a synthetic identity-proof/re-enrollment drill. Case 11 cannot be proven without them. No email-only recovery or self-appointment.
+4. Separately approve pinned SDK/harness, protected synthetic app surface and narrow hosted session/factor evidence where needed. No real storefront connection. Approve cleanup explicitly after evidence is captured; record owner, expiry and credential retirement.
+5. Apply 30-minute idle, 8-hour absolute, 10-minute recent MFA and 90-day audit as approved provisional design defaults. No policy changes or live settings occurred. Confirm any future exceptions explicitly.
+6. Keep commercial launch on hold under strict $0. Decline fee-bearing fulfillment, hosting or payment paths and do not weaken hosted security acceptance to achieve price targets.

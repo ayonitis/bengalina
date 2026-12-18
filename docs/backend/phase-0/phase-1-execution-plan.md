@@ -1,0 +1,26 @@
+# Phase 1 execution plan · approval required
+
+Scope is isolated environment, role and database foundation, migration workflow, deterministic demo catalogue and restore evidence. No owner login, live catalogue adapter, storefront change, checkout, PSP, courier or rollout. Use isolated local PostgreSQL or approved synthetic test project; staging and production plans use separate secrets, roles, project IDs, backup and region decisions. Hosting and provisioning need explicit authorization.
+
+| Order | Likely future file areas and deliverable | Measurable gate |
+|---|---|---|
+| 1 | Reviewed environment matrix, safe example env, test and deployment credentials specification. Dependency lock with approved Drizzle/node-postgres versions. | Test startup rejects wrong environment/project and unexpected privileged role. No secret appears in browser bundles, fixtures or build logs. |
+| 2 | Server schema/migrations and role bootstrap. Apply restricted schema and owner/migrator/runtime/backup/restore grants before tables. | Run privilege tests under actual roles. Runtime DDL/GRANT/Auth reads/export fail; app schema inaccessible to anon and public API. Verify TLS/pool and migration credential isolation. |
+| 3 | Versioned migration modules for catalogue/categories/collections/media, variant/ledger keys and foundation relational invariants. Add downstream operational schema in its owner-approved scope or defer to responsible phases. | Clean apply and forward second apply, integration constraints and referential tests, idempotent catalogue seed. Stable 30 products and deterministic mapping, no real PII and no production demo orders. |
+| 4 | DB test harness in disposable DB, explicit metadata manifest, rollback/restore runbook. Existing prototype remains usable against its current approved demo data path until Phase 3. | Backup encrypted, recover to isolated target with jobs/egress disabled, validate counts/constraints/media manifest and timestamps, document measured RPO/RTO. Test/lint/typecheck/build and responsive journeys in Phase 1 before gate. |
+
+Before DDL capture target identity, take approved backup and prove forward/restore path. Prefer expand/contract. If validation fails, block mutation, preserve logs without secrets, recover from tested safe restore or forward fix. Never drop data to repair a rollout. Restore from backup only with authorization and reconcile external evidence before enabling workers.
+
+## Background execution design for later commerce phases
+
+Use Vercel Pro authenticated minute cron into bounded Node job handler, with Postgres durable rows and monitoring. Check hosting limits before activation. Cron delivery is best effort. [Vercel Cron guidance](https://vercel.com/docs/schedules/cron-jobs/manage-cron-jobs)
+
+Claim due jobs using short transaction and SKIP LOCKED, increment generation, set 90s initial lease with guarded renewal and completion for same generation. Example job slice under 20s with per-provider timeout shorter than lease. Workers do not hold SQL transactions across external calls. Retry transient errors with bounded exponential delays and jitter, max eight attempts or domain deadline. Send permanent or exhausted failures to dead letter; owner examines normalized error/code, replays under audit using same dedupe key and provider reference. For uncertain side effects query before retry, never assume older external effects were fenced. Emit heartbeat/run time plus due age/dead-letter alerts (proposed alert after 5 minutes missed heartbeat or >5 minutes oldest expiry lag). On recovery sweep overdue holds and resume unresolved retries in bounded batches. Expiry eligibility uses DB clock under the order lock so delay never permits stale fulfillment. If load or timer precision violates these targets, choose an isolated managed worker before production.
+
+## Required progression tests
+
+- Phase 1 real PostgreSQL constraints, role denial, repeatable migrations/seed, staging isolation, failure and restore tests. Validate snapshot counts, backup role access, sanitized exports, and current customer/admin UI smoke. No provider or live DB evidence is assumed.
+- Phase 2 prove server-side owner auth, AAL2/MFA, revocation and rotation, disabled accounts, recovery, session age, sensitive action reauthentication, cache isolation and PII logging tests.
+- Phases 4/5 parallel DB connections and barriers for last unit, expiry/adjudication, concurrent adjustment, duplicate checkout, same-key mismatch, coupon cap and immutable price snapshots. COD test delivered without settlement, partial remittance, statement reimport and manual bank verification. Test timeouts and expired holds.
+- Phase 6 fixtures/sandbox forged and duplicate notices, amount/identity mismatch, delayed capture at/after expiry, uncertain initiation, refunds and provider retries. Test worker crash after external acceptance, stale generation completion, downtime sweep and dead-letter replay.
+- Later regression tests cover cart, wishlist, variants, repricing, checkout, guest grants, tracking, admin CRUD and Kanban at prior responsive widths. Mode flags isolate sandbox/mock/real credentials. Provider/merchant and legal gates remain independent of Phase 1.

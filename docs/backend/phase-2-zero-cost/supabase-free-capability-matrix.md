@@ -1,0 +1,15 @@
+# Supabase Free capability matrix · official docs checked 2026-12-16
+
+| Capability | Confirmed in docs | Feasibility / evidence still required |
+|---|---|---|
+| Free tenancy | $0 and two active Free projects per eligible ownership/admin grouping; billing is per org | Needs owner-approved isolated Free org and unused slot. Card-free creation, add-on flags and absence of trial/charges must be observed before submit. |
+| Singapore | Exact ap-southeast-1 listed; region fixed after creation | Confirm capacity, exact region selector rather than regional grouping and residence suitability. Measure from Bangladesh when approved. |
+| MFA | Basic MFA/TOTP included. Phone MFA and native session timeout policies outside Free | Use disposable TOTP, no SMS. App owns 30m idle/8h absolute/10m fresh MFA; keep provisional as approved defaults pending implementation evidence. |
+| Identity | getUser(token) is an online identity lookup | Free appears suitable. Separately prove same-token liveness and epoch; successful identity response or signed JWT alone cannot establish revocation. |
+| Revocation/factor checks | Session docs describe backing session IDs and JWT lifetime; MFA APIs list/unenroll factors | Prove scoped session projection under least privilege, fresh exact factor match and external password invalidation. No broad Auth grants or weakened fallback. |
+| Email | Built-in only authorized project team addresses, 2/hour, best-effort. Custom SMTP/hook feature included | No eligible synthetic mailbox or no-card SMTP verified. Do not enroll a synthetic identity in control-plane team to bypass restrictions. Paid upgrade alone does not lift built-in limits. |
+| Logs/audit | Free provider log retention is short; confirm current API/database and Auth retention independently in the dashboard before the drill | Export sanitized evidence promptly. Separate app audit store for proposed 90 days, subject to future approved grants, storage and retention. |
+| Capacity | 500 MB DB, 1 GB file storage, 5 GB egress plus 5 GB cached egress, 50k MAU | Small fixtures only; check dashboard usage and stop before quota or any paid prompt. |
+| Availability and recovery | Projects may pause after a week of low activity; managed automatic backups/PITR excluded | Check active before each run. Pause/delivery failure is outage evidence, not success. Export synthetic encrypted evidence as approved; test future managed recovery separately. |
+
+[Pricing](https://supabase.com/pricing) · [Billing](https://supabase.com/docs/guides/platform/billing-on-supabase) · [Regions](https://supabase.com/docs/guides/platform/regions) · [MFA](https://supabase.com/docs/guides/auth/auth-mfa) · [getUser](https://supabase.com/docs/reference/javascript/auth-getuser) · [Sessions](https://supabase.com/docs/guides/auth/sessions) · [SMTP](https://supabase.com/docs/guides/auth/auth-smtp) · [Pausing](https://supabase.com/docs/guides/platform/free-project-pausing) · [Backups](https://supabase.com/docs/guides/platform/backups)

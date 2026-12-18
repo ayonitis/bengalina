@@ -732,13 +732,13 @@ Update this table only when evidence supports a status change.
 |---|---|---|---|
 | Phase 0 — Reconciliation | Conditional pass | Phase 1 approval pending | [Phase 0 evidence](phase-0/phase-0-final-report.md). Architecture and environment decisions await owner approval. |
 | Phase 1 — Database foundation | Pass | Phase 1 approved | [Local PostgreSQL foundation and evidence](phase-1/phase-1-final-report.md). Phase 2 requires separate approval. |
-| Phase 2 — Owner auth/security | Planning revised; implementation not started | Separate implementation and hosted test approval required | [Phase 2 security revision](phase-2/revision-history.md). Hosted liveness, factor invalidation and recovery proof remain release gates. |
-| Phase 3 — Catalogue/media | Not started | Required | |
-| Phase 4 — Inventory ledger | Not started | Required | |
-| Phase 5 — Checkout/orders/COD | Not started | Required | |
+| Phase 2 — Owner auth/security | Offline harness passed. Main repo owner guard implemented and offline-tested. | Local backend approved. Supabase operations are owner-managed. | [Portfolio demo delivery](phase-2-zero-cost/portfolio-demo-delivery.md). The private PostgreSQL owner/session schema, least-privilege reader and digest-only adapter passed 8 isolated PostgreSQL tests. The server-side provider evidence adapter and guard passed 8 mock-provider tests in addition to the existing 18 offline tests. All 4 Phase 1 and 8 Phase 2 PostgreSQL regressions passed. A live authoritative source for session liveness and exact factor binding remains unverified. Secure route wiring remains pending. |
+| Phase 3 — Catalogue/media | Local storefront catalogue reads passed | Local catalogue integration approved | Shop, collection and product detail use the Phase 1 PostgreSQL runtime in explicit PostgreSQL mode. 5 catalogue tests, 4 Phase 1 database regressions and 26 offline tests passed. Admin writes remain pending. |
+| Phase 4 — Inventory ledger | Local checkout reservation and release verified | Local guest checkout approved | Existing ledger applies COD holds atomically. Expiry releases stock once. Fulfilment, returns and admin inventory operations remain pending. |
+| Phase 5 — Checkout/orders/COD | Local COD guest checkout and token-protected receipts verified | Local guest checkout approved | 8 guest checkout integration tests, 5 catalogue tests, 4 Phase 1 regressions and 26 offline tests passed. Owner-confirmed fulfilment and hosted operation remain pending. |
 | Phase 6 — Payment gateway | Not started | Required | |
 | Phase 7 — Nationwide courier | Not started | Required | |
-| Phase 8 — Admin/reporting | Not started | Required | |
+| Phase 8 — Admin/reporting | COD order operations verified locally with offline provider fixtures | Local order operations approved | 7 admin PostgreSQL tests and existing offline, guest-order, catalogue and database regressions passed. The admin orders route denies access until an authoritative provider source is wired. Reporting remains pending. |
 | Phase 9 — Production readiness | Not started | Required | |
 | Phase 10 — Controlled launch | Not started | Required | |
 
