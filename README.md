@@ -2,6 +2,8 @@
 
 Bengalina is a Bangladesh-focused clothing ecommerce demo with an editorial storefront and a companion admin console. Shop collections in BDT, choose a size, place a guest order, and look up its progress. The project pairs a browser-local demo with an isolated PostgreSQL workflow for exploring catalogue, checkout, and inventory behavior.
 
+**[Live Demo](https://bengalina-ecommerce.vercel.app/)** · Open the deployed storefront prototype on Vercel.
+
 ## A look at Bengalina
 
 ![Bengalina storefront homepage at desktop width](docs/portfolio/desktop/01-home.png)
